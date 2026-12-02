@@ -10,7 +10,7 @@ description: "Link text should be meaningful and unambiguous. Clear, descriptive
 ogImage: /fasthtml-web-a11y/social/18-descriptive-link-text.png
 ---
 
-**The code to accompany this post is "[Descriptive Link Text](https://github.com/anthonycosgrave/fasthtml-web-a11y/tree/main/descriptive-link-text)". Screen reader required!**
+**The code to accompany this post is "[Descriptive Link Text](https://github.com/anthonycosgrave/fasthtml-web-a11y/tree/main/descriptive_link_text)". Screen reader required!**
 
 The [2026 WebAIM Million report](https://webaim.org/projects/million/#links) found that just over **15%** of the top one million home pages contained ambiguous link text like "click here", "more" or "continue". These pages had an average of **5.3** instances of non-descriptive link text.
 
