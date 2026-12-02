@@ -5,11 +5,115 @@
   <subtitle>Web dev with a focus on web accessibility.</subtitle>
   <link href="https://anthonycosgrave.github.io/feed/feed.xml" rel="self" />
   <link href="https://anthonycosgrave.github.io/" />
-  <updated>2026-05-21T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <id>https://anthonycosgrave.github.io/</id>
   <author>
     <name>Anthony Cosgrave</name>
   </author>
+  <entry>
+    <title>&#39;Read more...&#39; Read more of what?! Write descriptive link text!</title>
+    <link href="https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/" />
+    <updated>2026-12-02T00:00:00Z</updated>
+    <id>https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/</id>
+    <content type="html">&lt;p&gt;&lt;strong&gt;The code to accompany this post is &amp;quot;&lt;a href=&quot;https://github.com/anthonycosgrave/fasthtml-web-a11y/tree/main/descriptive-link-text&quot;&gt;Descriptive Link Text&lt;/a&gt;&amp;quot;. Screen reader required!&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://webaim.org/projects/million/#links&quot;&gt;2026 WebAIM Million report&lt;/a&gt; found that just over &lt;strong&gt;15%&lt;/strong&gt; of the top one million home pages contained ambiguous link text like &amp;quot;click here&amp;quot;, &amp;quot;more&amp;quot; or &amp;quot;continue&amp;quot;. These pages had an average of &lt;strong&gt;5.3&lt;/strong&gt; instances of non-descriptive link text.&lt;/p&gt;
+&lt;p&gt;Sighted people may be able to scan the page and use the visual hierarchy of the layout and positioning of other elements - known as &lt;a href=&quot;https://lawsofux.com/law-of-proximity/&quot;&gt;&amp;quot;the Law of Proximity&amp;quot;&lt;/a&gt; - to infer the purpose of those links. This is not an option for people who rely on assistive technologies (AT) due to vision impairment or blindness.&lt;/p&gt;
+&lt;p&gt;&lt;table-of-contents selector=&quot;h2, h3, h4, h5&quot; summary=&quot;Overview&quot;&gt;&lt;/table-of-contents&gt;&lt;/p&gt;
+&lt;h2 id=&quot;how-text-links-are-exposed-to-assistive-technologies&quot;&gt;How text links are exposed to assistive technologies&lt;/h2&gt;
+&lt;p&gt;As covered at the start of the series - &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/intro-accessibility-tree/&quot;&gt;&amp;quot;A Brief Intro to the Accessibility Tree&amp;quot;&lt;/a&gt; - the accessibility tree is a specific representation of elements on a web page and is what AT like screen readers rely on to communicate the content of a web page.&lt;/p&gt;
+&lt;p&gt;The text of a link (the HTML &lt;code&gt;&amp;lt;a&amp;gt;&lt;/code&gt; element) normally provides its accessible name. In the DevTools screenshot below, the &lt;em&gt;left&lt;/em&gt; side shows the DOM representation of the link and the &lt;em&gt;right&lt;/em&gt; side is how the link&#39;s accessible name appears in the accessibility tree.&lt;/p&gt;
+&lt;p&gt;&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/txnk76rXq_-1454.avif 1454w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/txnk76rXq_-1454.webp 1454w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/txnk76rXq_-1454.png&quot; alt=&quot;Chrome DevTools showing a link with the text &amp;quot;Read more...&amp;quot; in the DOM and its accessible name in the accessibility tree.&quot; width=&quot;1454&quot; height=&quot;224&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Note: it is possible to provide and override a link&#39;s text-based accessible name as covered in &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/empty-links/&quot;&gt;Don&#39;t create empty links&lt;/a&gt; but the scope of this post is on text-based links.&lt;/strong&gt;&lt;/p&gt;
+&lt;h3 id=&quot;screen-reader-navigation-techniques&quot;&gt;Screen reader navigation techniques&lt;/h3&gt;
+&lt;p&gt;Screen readers provide several ways to navigate web pages. Examples have been covered in earlier posts &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/landmarks/&quot;&gt;&amp;quot;Landmarks Help Screen Reader Users Navigate&amp;quot;&lt;/a&gt; and &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/headings/&quot;&gt;&amp;quot;Use Proper Headings To Create Accessible Page Structures&amp;quot;&lt;/a&gt;. Most screen readers have keyboard shortcuts to navigate by element, e.g. &lt;code&gt;k&lt;/code&gt; and &lt;code&gt;shift+k&lt;/code&gt; to jump to the next and previous links on the page. A screen reader&#39;s &amp;quot;Elements List&amp;quot; is the current page&#39;s accessible content grouped by HTML element type, such as links, headings, buttons and form fields.&lt;/p&gt;
+&lt;p&gt;For example, the NVDA screen reader provides an Elements List through the &lt;code&gt;Insert+F7&lt;/code&gt; keyboard shortcut. It&#39;s then possible to display &lt;em&gt;all&lt;/em&gt; the links on the current page, allowing someone to find and activate a particular link without navigating through all the surrounding content.&lt;/p&gt;
+&lt;p&gt;Using the fictitous &amp;quot;Dunning-Kruger Dispatch&amp;quot; from all the code examples in this series, the following video demonstrates how generic and ambiguous links are presented to someone using a screen reader (NVDA).&lt;/p&gt;
+&lt;lite-youtube videoid=&quot;30RYEBIUNxU&quot; title=&quot;Generic and ambiguous link text demo with NVDA&quot; style=&quot;background-image: url(&#39;https://i.ytimg.com/vi/30RYEBIUNxU/hqdefault.jpg&#39;);&quot;&gt;
+  &lt;a href=&quot;https://youtu.be/30RYEBIUNxU&quot; class=&quot;lyt-playbtn&quot; title=&quot;Play Video&quot;&gt;
+    &lt;span class=&quot;lyt-visually-hidden&quot;&gt;Generic and ambiguous link text demo with NVDA&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/lite-youtube&gt;
+&lt;h2 id=&quot;using-the-surrounding-context-to-communicate-a-links-purpose&quot;&gt;Using the surrounding context to communicate a link&#39;s purpose&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html&quot;&gt;WCAG 2.4.4 Link Purpose (In Context) – Level A&lt;/a&gt; allows the purpose of a link to be determined from either:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The link text itself.&lt;/li&gt;
+&lt;li&gt;The link text together with its programmatically determined context.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&amp;quot;Read more&amp;quot;, &amp;quot;Continue&amp;quot; and &amp;quot;Learn more&amp;quot; provide little information when encountered on their own. The purpose may become clear from the surrounding content, such as the sentence or paragraph containing the link.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;However, this does not necessarily make them easier to use.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;As demonstrated in the earlier video, there can be a lot of links with the same text. For someone to identify the one they want to follow, they may need to:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Return to the page content.&lt;/li&gt;
+&lt;li&gt;Navigate by headings to find the relevant section.&lt;/li&gt;
+&lt;li&gt;Have AT announce the surrounding content to establish which link they need.&lt;/li&gt;
+&lt;li&gt;Locate and activate the link.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;This additional navigation and reliance on memory are repeated for every ambiguous link. As the number of links and amount of surrounding content increase, so does the effort required to identify them.&lt;/p&gt;
+&lt;p&gt;Context can help establish a link&#39;s purpose, but &lt;em&gt;descriptive link text removes the need to rely on that context&lt;/em&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;using-link-text-alone-to-communicate-its-purpose&quot;&gt;Using link text alone to communicate its purpose&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html&quot;&gt;WCAG 2.4.9 Link Purpose (Link Only) – Level AAA&lt;/a&gt; requires identifying the purpose of each link from its text alone, i.e. the link should make sense when encountered on its own, without relying on surrounding content.&lt;/p&gt;
+&lt;p&gt;For example, in the earlier Dunning-Kruger example, instead of using &amp;quot;Read more&amp;quot; as the link for an article, use the &lt;em&gt;article heading text itself&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;It also means the same text appears in both the Headings section and Links section of the Elements List. Whichever navigation method someone uses, they can identify the same destination. This is a very easy way to achieve a AAA level of conformance for not a lot of effort.&lt;/p&gt;
+&lt;lite-youtube videoid=&quot;Fb5TrByO1jI&quot; title=&quot;Descriptive link text demo with NVDA&quot; style=&quot;background-image: url(&#39;https://i.ytimg.com/vi/Fb5TrByO1jI/hqdefault.jpg&#39;);&quot;&gt;
+  &lt;a href=&quot;https://youtu.be/Fb5TrByO1jI&quot; class=&quot;lyt-playbtn&quot; title=&quot;Play Video&quot;&gt;
+    &lt;span class=&quot;lyt-visually-hidden&quot;&gt;Descriptive link text demo with NVDA&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/lite-youtube&gt;
+&lt;h2 id=&quot;writing-descriptive-link-text&quot;&gt;Writing descriptive link text&lt;/h2&gt;
+&lt;p&gt;Link text should tell people what they can expect to find if they follow the link. Ideally, the text should make sense when encountered on its own.&lt;/p&gt;
+&lt;p&gt;Here are some recommendations for writing descriptive link text:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Avoid ambiguous phrases.&lt;/strong&gt; Avoid relying on phrases like &amp;quot;Click here&amp;quot;, &amp;quot;Learn more&amp;quot;, &amp;quot;Read more&amp;quot; or &amp;quot;Continue&amp;quot; to communicate a link&#39;s purpose.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Put unique distinguishing information first.&lt;/strong&gt; &amp;quot;XYZ: An introduction&amp;quot; is easier to distinguish than &amp;quot;Read more about XYZ&amp;quot;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Keep it simple.&lt;/strong&gt; Avoid unnecessary jargon and complicated wording.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Keep it concise.&lt;/strong&gt; Link text should provide enough information to identify its purpose without becoming unnecessarily long.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Avoid redundant wording.&lt;/strong&gt; Phrases such as &amp;quot;link to&amp;quot; are unnecessary because screen readers announce the element&#39;s role as a link.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Avoid using URLs as link text.&lt;/strong&gt; URLs are not always human-readable to begin with, and some screen readers may announce them &lt;em&gt;character by character&lt;/em&gt;, which can be a far from ideal user experience.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;links-to-files-and-other-resources&quot;&gt;Links to files and other resources&lt;/h3&gt;
+&lt;p&gt;When linking to downloadable files or non-HTML resources, include enough information to identify the resource and its format.&lt;/p&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Instead of &amp;quot;Click here to download&amp;quot;, use &amp;quot;Download our get rich-quick scheme 2027 (PDF)&amp;quot;.&lt;/li&gt;
+&lt;li&gt;Instead of &amp;quot;View presentation&amp;quot;, use &amp;quot;Paying your taxes (PowerPoint)&amp;quot;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This lets someone identify both the resource and its format &lt;em&gt;before&lt;/em&gt; following the link.&lt;/p&gt;
+&lt;p&gt;If you are using images as links, see the earlier post &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/empty-links/&quot;&gt;&amp;quot;Don&#39;t create empty links&amp;quot;&lt;/a&gt; for explanations and techniques to ensure that the link has an accessible name.&lt;/p&gt;
+&lt;h2 id=&quot;avoid-creating-separate-visual-and-accessible-versions-of-the-same-link&quot;&gt;Avoid creating separate visual and accessible versions of the same link&lt;/h2&gt;
+&lt;p&gt;It may be tempting, due to design preferences or even space limitations, to use short link text like &amp;quot;Read more&amp;quot; and then provide a more descriptive but &lt;em&gt;actually different&lt;/em&gt; accessible name via a technique like &lt;code&gt;aria-label&lt;/code&gt; or &lt;code&gt;&amp;quot;visually hidden&amp;quot;&lt;/code&gt; for people using AT. See the earlier posts &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/empty-links/&quot;&gt;&amp;quot;Don&#39;t create empty links&amp;quot;&lt;/a&gt; and &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/empty-buttons/&quot;&gt;&amp;quot;Don&#39;t create empty buttons&amp;quot;&lt;/a&gt; for more on both techniques.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;visually hidden&lt;/code&gt;&lt;/strong&gt; is also known as &lt;code&gt;sr-only&lt;/code&gt; in some CSS frameworks where &lt;code&gt;sr&lt;/code&gt; stands for &lt;strong&gt;S&lt;/strong&gt;creen &lt;strong&gt;R&lt;/strong&gt;eader.&lt;/p&gt;
+&lt;p&gt;This is how the link text would appear to a sighted person:
+&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/ZVABwKF137-723.avif 723w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/ZVABwKF137-723.webp 723w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/ZVABwKF137-723.png&quot; alt=&quot;A screenshot of the rendered HTML that shows a link with text Read more. It demonstrates that the visually hidden text is not visible to a sighted person.&quot; width=&quot;723&quot; height=&quot;177&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;&amp;quot;visually hidden&amp;quot;&lt;/code&gt; CSS technique keeps the text in the DOM and exposed to the accessibility tree:&lt;br&gt;
+&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/iwMdPLUYOX-613.avif 613w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/iwMdPLUYOX-613.webp 613w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/iwMdPLUYOX-613.png&quot; alt=&quot;A screenshot of the DOM showing a link with the text Read more and the span of visually hidden text about should you accept a LinkedIn invite from your robovacuum?&quot; width=&quot;613&quot; height=&quot;264&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;p&gt;The alternative option &lt;code&gt;aria-label&lt;/code&gt; &lt;strong&gt;overrides&lt;/strong&gt; the link text and replaces it in the accessibility tree:&lt;br&gt;
+&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/0-7XUs4nSM-685.avif 685w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/0-7XUs4nSM-685.webp 685w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/0-7XUs4nSM-685.png&quot; alt=&quot;A screenshot of the DOM showing a link with the text Read more and the aria-label text about should you accept a LinkedIn invite from your robovacuum?&quot; width=&quot;685&quot; height=&quot;220&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;p&gt;Here is how the link appears in both instances in the Elements List:&lt;br&gt;
+&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/1TQ0vAA5SU-522.avif 522w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/1TQ0vAA5SU-522.webp 522w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/1TQ0vAA5SU-522.png&quot; alt=&quot;A screenshot that shows the NVDA Elements List showing how the full text is Read more about should you accept a LinkedIn invite from your robovacuum. There are several other links that also start with Read more in the Links list.&quot; width=&quot;522&quot; height=&quot;478&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
+&lt;p&gt;The issues to be aware of with this approach:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Not everyone who uses a screen reader has low vision or is blind; people with conditions like dyslexia may also use one. The two versions can create a confusing disconnect between the shortened on-screen text and what the screen reader reports as the link.&lt;/li&gt;
+&lt;li&gt;It may cause issues for some speech recognition/voice control software if the visual link text a person sees does not match the accessibility tree name the software is using.&lt;/li&gt;
+&lt;li&gt;People who rely on &lt;a href=&quot;https://www.youtube.com/watch?v=5dqHy0qQ8JM&quot;&gt;screen magnification software&lt;/a&gt; may lose the context of the surrounding content.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;aria-label&lt;/code&gt; has known translation issues. See Adrian Roselli&#39;s &lt;a href=&quot;https://adrianroselli.com/2019/11/aria-label-does-not-translate.html#Update07&quot;&gt;&amp;quot;aria-label Does Not Translate&amp;quot;&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Possibly in violation of &lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html&quot;&gt;2.5.3 Label in Name – Level A&lt;/a&gt; by having a mismatch between the visual and &amp;quot;hidden&amp;quot; parts of the link text.&lt;/li&gt;
+&lt;li&gt;From a development perspective, it means there are two versions to maintain.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;a-note-on-underlining-links&quot;&gt;A note on underlining links&lt;/h3&gt;
+&lt;p&gt;A source of contention between visual aesthetics and accessibility are designs that remove the underlines. It has been covered in a subsection of the earlier post &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/do-not-rely-on-colour-alone/#links-without-underlines&quot;&gt;&amp;quot;Do not rely on colour alone&amp;quot;&lt;/a&gt;. To recap:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Underlining on links is a long-standing web convention. Their removal can cause confusion for some people.&lt;/li&gt;
+&lt;li&gt;Revealing the underline, i.e. communicating that it is a link, on mouse hover hides that information from people who cannot use a mouse.&lt;/li&gt;
+&lt;li&gt;People using voice control/speech recognition software use the visible text of a link as part of the voice command to activate it. Removing the obvious visual indicator of links makes this much harder for them to do.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;wcag-success-criteria&quot;&gt;WCAG Success Criteria&lt;/h2&gt;
+&lt;p&gt;The following WCAG success criteria relate to the topics covered in this article.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html&quot;&gt;2.4.4 Link Purpose (In Context) – Level A&lt;/a&gt;&lt;/strong&gt; – The purpose of each link can be determined from its text alone or together with its programmatically determined context.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html&quot;&gt;2.4.9 Link Purpose (Link Only) – Level AAA&lt;/a&gt;&lt;/strong&gt; – Provides a mechanism for identifying the purpose of each link from its text alone.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html&quot;&gt;2.5.3 Label in Name – Level A&lt;/a&gt;&lt;/strong&gt; – The accessible name of a component must contain the text presented visually.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html&quot;&gt;4.1.2 Name, Role, Value – Level A&lt;/a&gt;&lt;/strong&gt; – User interface components must expose their name, role and state or value programmatically.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>Provide Accessible Text Descriptions For Your Images</title>
     <link href="https://anthonycosgrave.github.io/fasthtml-web-a11y/accessible-text-descriptions-for-images/" />
@@ -776,7 +880,13 @@ P&lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;&lt;span class=&q
     <link href="https://anthonycosgrave.github.io/fasthtml-web-a11y/picocss-focus-indicator/" />
     <updated>2025-11-15T00:00:00Z</updated>
     <id>https://anthonycosgrave.github.io/fasthtml-web-a11y/picocss-focus-indicator/</id>
-    <content type="html">&lt;p&gt;&lt;strong&gt;The code to accompany this post is &amp;quot;&lt;a href=&quot;https://github.com/anthonycosgrave/fasthtml-web-a11y/tree/main/pico_css_focus_indicator&quot;&gt;Pico CSS Focus Indicator&amp;quot;&lt;/a&gt;&amp;quot;&lt;/strong&gt;&lt;/p&gt;
+    <content type="html">&lt;p&gt;&lt;strong&gt;November 2026 Update&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/AnswerDotAI/fasthtml/releases/tag/0.14.1&quot;&gt;FastHTML v.0.14.1&lt;/a&gt; removed Pico CSS from &lt;code&gt;fasthtml.common&lt;/code&gt;. I have updated all the FastHTML web a11y code examples accordingly. When I first wrote this post most official FastHTML examples used Pico CSS and I wanted to demonstrate to anyone using it how to improve the accessible experience for people who rely on keyboard navigation.&lt;/li&gt;
+&lt;li&gt;Pico CSS is unfortunately no longer being maintained. On Oct 4 2026 &lt;a href=&quot;https://github.com/picocss/pico&quot;&gt;the repo was read only&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;The practical topics in this post are still relevant and similar steps could be used with another CSS framework.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;The code to accompany this post is &amp;quot;&lt;a href=&quot;https://github.com/anthonycosgrave/fasthtml-web-a11y/tree/main/pico_css_focus_indicator&quot;&gt;Pico CSS Focus Indicator&amp;quot;&lt;/a&gt;&amp;quot;&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;In &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/focus-indicators/#creating-a-more-accessible-focus-indicator&quot;&gt;&amp;quot;Creating a more accessible focus indicator&amp;quot;&lt;/a&gt;, we covered the accessibility requirements and techniques for improving upon browser default focus indicators. &lt;a href=&quot;https://picocss.com/&quot;&gt;Pico CSS&lt;/a&gt; is commonly used in &lt;a href=&quot;https://gallery.fastht.ml/&quot;&gt;FastHTML examples&lt;/a&gt; and provides very useful styling and layout defaults. However, its focus indicators could be improved for better accessibility.&lt;/p&gt;
 &lt;p&gt;&lt;table-of-contents selector=&quot;h2, h3, h4, h5&quot; summary=&quot;Overview&quot;&gt;&lt;/table-of-contents&gt;&lt;/p&gt;
 &lt;h2 id=&quot;pico-css-focus-indicators&quot;&gt;Pico CSS focus indicators&lt;/h2&gt;
@@ -1077,89 +1187,6 @@ P&lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;&lt;span class=&q
 &lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html&quot;&gt;2.4.1 Bypass Blocks (Level A)&lt;/a&gt;&lt;/strong&gt; - Users must have a way to skip repeated blocks of content, like navigation menus, so they can get to the main content quickly.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html&quot;&gt;2.4.6 Headings and Labels (Level AA)&lt;/a&gt;&lt;/strong&gt; - Headings and labels should clearly describe the topic or purpose of the content they refer to.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/section-headings.html&quot;&gt;2.4.10 Section Headings (Level AAA)&lt;/a&gt;&lt;/strong&gt; - Headings should be used to organize sections of content so people can navigate and understand the page structure.&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>Keyboard Accessibility Basics</title>
-    <link href="https://anthonycosgrave.github.io/fasthtml-web-a11y/keyboard-navigation/" />
-    <updated>2025-11-15T00:00:00Z</updated>
-    <id>https://anthonycosgrave.github.io/fasthtml-web-a11y/keyboard-navigation/</id>
-    <content type="html">&lt;p&gt;&lt;strong&gt;The code to accompany this post is &amp;quot;&lt;a href=&quot;https://github.com/anthonycosgrave/fasthtml-web-a11y/tree/main/keyboard_navigation&quot;&gt;Keyboard Navigation&amp;quot;&lt;/a&gt;&amp;quot;&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This post provides a high-level overview of keyboard accessibility and highlights common issues that can arise.&lt;/p&gt;
-&lt;p&gt;In an earlier post, we covered the &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/wcag-basics/#pour-the-four-principles&quot;&gt;four core principles&lt;/a&gt; for web accessibility: Perceivable, &lt;strong&gt;Operable&lt;/strong&gt;, Understandable, and Robust (POUR). Keyboard accessibility is essential for making the web &lt;strong&gt;operable&lt;/strong&gt;. It&#39;s a &lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html&quot;&gt;Level A&lt;/a&gt; - the lowest level - requirement because it&#39;s considered a &lt;strong&gt;basic&lt;/strong&gt; accessibility expectation.&lt;/p&gt;
-&lt;p&gt;Many people rely on keyboards due to &lt;a href=&quot;https://webaim.org/articles/motor/motordisabilities&quot;&gt;motor disabilities&lt;/a&gt;, temporary injury, or choose to use  them as a personal preference. These keyboard-only users need to navigate content and complete tasks without a mouse, making keyboard accessibility critical for inclusive web experiences.&lt;/p&gt;
-&lt;p&gt;The term &lt;em&gt;&amp;quot;keyboard-only users&amp;quot;&lt;/em&gt; is a broad term that includes people navigating with a traditional keyboard as well as those using alternative input methods like &lt;a href=&quot;https://www.24a11y.com/2018/i-used-a-switch-control-for-a-day/&quot;&gt;switch controls&lt;/a&gt;, &lt;a href=&quot;https://youtu.be/D_Siea79t4M?si=-e0aMqMyyjJSJXRE&quot;&gt;sip-and-puff&lt;/a&gt;, &lt;a href=&quot;https://webaim.org/articles/motor/assistive#headwand&quot;&gt;head wands&lt;/a&gt; or voice commands.&lt;/p&gt;
-&lt;p&gt;&lt;table-of-contents selector=&quot;h2, h3, h4, h5&quot; summary=&quot;Overview&quot;&gt;&lt;/table-of-contents&gt;&lt;/p&gt;
-&lt;h2 id=&quot;an-important-note-for-macos-users&quot;&gt;An important note for MacOS users&lt;/h2&gt;
-&lt;p&gt;Keyboard accessibility &lt;em&gt;might not be enabled by default&lt;/em&gt;. Please see &lt;a href=&quot;https://dequeuniversity.com/mac/keyboard-access-mac&quot;&gt;Deque University&#39;s guide&lt;/a&gt; for instructions.&lt;/p&gt;
-&lt;h2 id=&quot;what-keyboard-users-expect&quot;&gt;What keyboard users expect&lt;/h2&gt;
-&lt;p&gt;Keyboard navigation is typically &lt;em&gt;linear&lt;/em&gt;. Pressing the &lt;code&gt;Tab&lt;/code&gt; key should move through the focusable elements on a page with predictable behaviour. Some common keyboard commands are:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;Tab&lt;/code&gt; or &lt;code&gt;Shift + Tab&lt;/code&gt;&lt;/strong&gt; - Move forwards or backwards through focusable elements.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;Enter&lt;/code&gt;&lt;/strong&gt; - Activate links and buttons.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;Space&lt;/code&gt;&lt;/strong&gt;-  Toggle checkboxes, activate buttons, or scroll the page.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Arrow keys&lt;/strong&gt; - Navigate within widgets like radiobutton groups, menus, tabs, or sliders.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;Home&lt;/code&gt; / &lt;code&gt;End&lt;/code&gt; (Windows)&lt;/strong&gt; or &lt;strong&gt;&lt;code&gt;Fn + Left Arrow&lt;/code&gt; / &lt;code&gt;Fn + Right Arrow&lt;/code&gt; (MacOS)&lt;/strong&gt; - Move to first or last item within widgets.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;Esc&lt;/code&gt;&lt;/strong&gt; - Close popups, modals, or menus.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;WebAIM provides a &lt;a href=&quot;https://webaim.org/techniques/keyboard/#testing&quot;&gt;comprehensive list of the most common keyboard interactions&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Many of these behaviours are &lt;strong&gt;provided automatically by native HTML elements&lt;/strong&gt; such as &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;a&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;input&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;select&amp;gt;&lt;/code&gt;, and &lt;code&gt;&amp;lt;textarea&amp;gt;&lt;/code&gt;. When used correctly, these elements handle focus, activation, and keyboard interaction without extra code. Custom controls require additional work to replicate this functionality.&lt;/p&gt;
-&lt;h2 id=&quot;common-pitfalls&quot;&gt;Common pitfalls&lt;/h2&gt;
-&lt;h3 id=&quot;no-skip-link-s&quot;&gt;No Skip link(s)&lt;/h3&gt;
-&lt;p&gt;Users are forced to tab through repetitive content and navigation on every page. See &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/skip-links/&quot;&gt;Skip Links&lt;/a&gt; for more details.&lt;/p&gt;
-&lt;h3 id=&quot;device-dependent-functionality&quot;&gt;Device dependent functionality&lt;/h3&gt;
-&lt;p&gt;This usually means requiring mouse input to complete a task or reveal information.&lt;/p&gt;
-&lt;h4 id=&quot;relying-on-the-title-attribute-to-reveal-information&quot;&gt;Relying on the &lt;code&gt;title&lt;/code&gt; attribute to reveal information&lt;/h4&gt;
-&lt;p&gt;The &lt;code&gt;title&lt;/code&gt; attribute is often misused as a type of &amp;quot;tooltip&amp;quot; on &lt;code&gt;&amp;lt;input&amp;gt;&lt;/code&gt; elements to show expected input or formatting. It may be announced by some screen readers, but inconsistently, and is not available to keyboard-only users. The Web Hypertext Application Technology Working Group (WHATWG)&#39;s HTML Spec states that &lt;a href=&quot;https://html.spec.whatwg.org/multipage/dom.html#the-title-attribute&quot;&gt;&amp;quot;relying on the title attribute is currently discouraged&amp;quot;&lt;/a&gt; due to poor accessibility.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; Important information should be &lt;strong&gt;visible by default&lt;/strong&gt; and not depend on a specific or interaction to reveal it.&lt;/p&gt;
-&lt;h4 id=&quot;javascript-mouse-specific-event-handling&quot;&gt;JavaScript mouse-specific event handling&lt;/h4&gt;
-&lt;p&gt;Additional code may be written for keyboard-based events but consider if the necessary functionality can be provided using device-independent JavaScript event handlers.&lt;/p&gt;
-&lt;p&gt;Device-independent event handlers include:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/Element/focus_event&quot;&gt;&lt;code&gt;onfocus&lt;/code&gt;&lt;/a&gt; - triggers when an element receives focus.&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event&quot;&gt;&lt;code&gt;onblur&lt;/code&gt;&lt;/a&gt; - triggers when an element loses focus.&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event&quot;&gt;&lt;code&gt;onchange&lt;/code&gt;&lt;/a&gt; - triggers when an element&#39;s value changes and loses focus.&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event&quot;&gt;&lt;code&gt;onclick&lt;/code&gt;&lt;/a&gt; - triggers when &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; elements are activated via keyboard or mouse.&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event&quot;&gt;&lt;code&gt;onsubmit&lt;/code&gt;&lt;/a&gt; - triggers when forms are submitted.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h4 id=&quot;css-rules-for-mouse-only-interactions&quot;&gt;CSS rules for mouse-only interactions&lt;/h4&gt;
-&lt;p&gt;As mentioned in the &lt;code&gt;title&lt;/code&gt; attribute section above, don&#39;t rely on device-specific interactions to reveal important information, &lt;strong&gt;make it visible by default&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;Instead of relying solely on &lt;code&gt;:hover&lt;/code&gt;, consider including &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/CSS/:focus&quot;&gt;&lt;code&gt;:focus&lt;/code&gt;&lt;/a&gt; and &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/keyboard-navigation/%5B%60:active%60%5D(https:/developer.mozilla.org/en-US/docs/Web/CSS/:active)&quot;&gt;&lt;code&gt;:active&lt;/code&gt;&lt;/a&gt; states so styles work for mouse, keyboard and touch. For example:&lt;/p&gt;
-&lt;pre class=&quot;language-css&quot; tabindex=&quot;0&quot;&gt;&lt;code class=&quot;language-css&quot;&gt;&lt;span class=&quot;token comment&quot;&gt;/* Instead of hover-only */&lt;/span&gt;
-&lt;span class=&quot;token selector&quot;&gt;.tooltip:hover .tooltip-content&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;{&lt;/span&gt;
-  ...
-&lt;span class=&quot;token punctuation&quot;&gt;}&lt;/span&gt;
-
-&lt;span class=&quot;token comment&quot;&gt;/* Use combined states */&lt;/span&gt;
-&lt;span class=&quot;token selector&quot;&gt;.tooltip:hover .tooltip-content,
-.tooltip:focus .tooltip-content,
-.tooltip:active .tooltip-content&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;{&lt;/span&gt;
-  &lt;span class=&quot;token comment&quot;&gt;/* apply styling...*/&lt;/span&gt;
-&lt;span class=&quot;token punctuation&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;h3 id=&quot;tab-order-does-not-follow-visual-order&quot;&gt;Tab order does not follow visual order&lt;/h3&gt;
-&lt;p&gt;When pressing &lt;code&gt;Tab&lt;/code&gt; or &lt;code&gt;Shift + Tab&lt;/code&gt; does not follow a logical visual sequence i.e. &lt;em&gt;next&lt;/em&gt; or &lt;em&gt;previous&lt;/em&gt; focusable element, navigation becomes confusing for keyboard users.&lt;/p&gt;
-&lt;p&gt;To prevent this, try to keep the HTML code in a logical reading order to ensure that the tab sequence matches the visual layout.&lt;/p&gt;
-&lt;p&gt;Be aware &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/CSS/order&quot;&gt;CSS Grid&#39;s &lt;code&gt;order&lt;/code&gt; property&lt;/a&gt; and &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Ordering_flex_items#the_order_property&quot;&gt;Flexbox&#39;s &lt;code&gt;order&lt;/code&gt; property&lt;/a&gt; can change the &lt;a href=&quot;https://gridbyexample.com/examples/example14/&quot;&gt;visual order of elements&lt;/a&gt; without changing the DOM. This can create mismatches between what the users see and how the keyboard focus moves through the page.&lt;/p&gt;
-&lt;p&gt;Avoid using &lt;em&gt;positive&lt;/em&gt; &lt;code&gt;tabindex&lt;/code&gt; values - e.g. &lt;code&gt;tabindex=&amp;quot;1&amp;quot;, tabindex=&amp;quot;2&amp;quot;&lt;/code&gt; - they can create unpredictable tab order. Use &lt;code&gt;tabindex=&amp;quot;0&amp;quot;&lt;/code&gt; to &lt;em&gt;add&lt;/em&gt; otherwise non-focusable elements to the natural tab order and &lt;code&gt;tabindex=&amp;quot;-1&amp;quot;&lt;/code&gt; to &lt;em&gt;remove&lt;/em&gt; elements from the tab order.&lt;/p&gt;
-&lt;h4 id=&quot;verifying-tab-order&quot;&gt;Verifying &lt;code&gt;Tab&lt;/code&gt; order&lt;/h4&gt;
-&lt;p&gt;The WebAIM WAVE extension can visually display the tab order of interactive elements. This helps to confirm that the sequence matches the expected reading order and avoids confusion for keyboard users.&lt;/p&gt;
-&lt;p&gt;WAVE is &lt;a href=&quot;https://chromewebstore.google.com/detail/jbbplnpkjmmeebjpijfedlgcdilocofh?utm_source=item-share-cb&quot;&gt;browser extension&lt;/a&gt; launched from the browser extension toolbar or the context menu &amp;quot;WAVE this page&amp;quot; option.&lt;/p&gt;
-&lt;p&gt;Below is a screenshot of WAVE showing the tab order and visual order of the &lt;a href=&quot;https://www.bbc.co.uk/rd&quot;&gt;BBC R&amp;amp;D homepage&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;picture&gt;&lt;source type=&quot;image/avif&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/keyboard-navigation/UUA6ERfFcF-960.avif 960w&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/keyboard-navigation/UUA6ERfFcF-960.webp 960w&quot;&gt;&lt;img loading=&quot;lazy&quot; decoding=&quot;async&quot; src=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/keyboard-navigation/UUA6ERfFcF-960.png&quot; alt=&quot;WAVE tool displaying the tab order of elements on the BBC Research and Development homepage&quot; width=&quot;960&quot; height=&quot;540&quot;&gt;&lt;/picture&gt;&lt;/p&gt;
-&lt;h3 id=&quot;low-contrast-or-no-visible-focus&quot;&gt;Low contrast or no visible focus&lt;/h3&gt;
-&lt;p&gt;Focus indicators for keyboard users serve the same purpose as the cursor for mouse users. If users cannot see where they are on a page, they cannot navigate or complete a task confidently.&lt;/p&gt;
-&lt;p&gt;This is often caused by removing outlines (e.g. &lt;code&gt;outline: none&lt;/code&gt;) or styling focus outlines with very low contrast making they difficult to see against the page&#39;s background. See &lt;a href=&quot;https://anthonycosgrave.github.io/fasthtml-web-a11y/focus-indicators/&quot;&gt;post on creating accessible focus for keyboard users&lt;/a&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;keyboard-traps&quot;&gt;Keyboard traps&lt;/h3&gt;
-&lt;p&gt;Users can become stuck in controls they cannot &lt;code&gt;Esc&lt;/code&gt; or &lt;code&gt;Tab&lt;/code&gt; out of, e.g. modals requiring users to click on an icon to close them. Ensure modals and complex widgets allow exiting using keyboard commands.&lt;/p&gt;
-&lt;h3 id=&quot;custom-components-without-keyboard-support&quot;&gt;Custom components without keyboard support&lt;/h3&gt;
-&lt;p&gt;Replacing native buttons or links, often with divs or spans, without providing full keyboard functionality is a frequent accessibility failure.&lt;/p&gt;
-&lt;p&gt;As mentioned earlier, use native HTML elements (when possible) for their built-in keyboard support, or ensure custom components have proper focus management and ARIA attributes (will be covered in a future post).&lt;/p&gt;
-&lt;h2 id=&quot;wcag-success-criteria&quot;&gt;WCAG Success Criteria&lt;/h2&gt;
-&lt;p&gt;These WCAG success criteria relate to the accessibility topics covered in this post.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html&quot;&gt;2.1.1 Keyboard (Level A)&lt;/a&gt;&lt;/strong&gt; - All functionality must be operable using a keyboard or other assistive input, without requiring a mouse.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap&quot;&gt;2.1.2 No Keyboard Trap (Level A)&lt;/a&gt;&lt;/strong&gt; - Users must be able to navigate through and interact with a page without getting &amp;quot;stuck&amp;quot; on any element.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/focus-order&quot;&gt;2.4.3 Focus Order (Level A)&lt;/a&gt;&lt;/strong&gt; - The order in which users navigate through the interactive elements on a page must be logical and predictable.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus&quot;&gt;1.4.13 Content on Hover or Focus (Level AA)&lt;/a&gt;&lt;/strong&gt; - Content that appears when a user focuses or hovers over an element must be easy to close and remain visible as long as needed.&lt;/p&gt;
 </content>
   </entry>
 </feed>

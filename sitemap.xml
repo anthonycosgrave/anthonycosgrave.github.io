@@ -112,12 +112,17 @@
 	</url>
 	
 	<url>
-		<loc>https://anthonycosgrave.github.io/feed/feed.xml</loc>
-		<lastmod>2026-05-20</lastmod>
+		<loc>https://anthonycosgrave.github.io/fasthtml-web-a11y/accessible-text-descriptions-for-images/</loc>
+		<lastmod>2026-05-21</lastmod>
 	</url>
 	
 	<url>
-		<loc>https://anthonycosgrave.github.io/fasthtml-web-a11y/accessible-text-descriptions-for-images/</loc>
-		<lastmod>2026-05-21</lastmod>
+		<loc>https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/</loc>
+		<lastmod>2026-12-02</lastmod>
+	</url>
+	
+	<url>
+		<loc>https://anthonycosgrave.github.io/feed/feed.xml</loc>
+		<lastmod>2026-12-02</lastmod>
 	</url>
 </urlset>

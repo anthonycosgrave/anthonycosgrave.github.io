@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>&#39;Read more...&#39; Read more of what?! Write descriptive link text!</title>
+		<meta name="description" content="Link text should be meaningful and unambiguous. Clear, descriptive link text improves both accessibility and usability for everyone.">
+		<link rel="canonical" href="https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/">
+		<!-- Open Graph -->
+		<meta property="og:title" content="&#39;Read more...&#39; Read more of what?! Write descriptive link text!">
+		<meta property="og:description" content="Link text should be meaningful and unambiguous. Clear, descriptive link text improves both accessibility and usability for everyone.">
+		<meta property="og:type" content="article">
+		<meta property="og:site_name" content="Web Dev and Web a11y">
+		<meta property="og:url" content="https://anthonycosgrave.github.io/fasthtml-web-a11y/write-descriptive-link-text/">
+		<meta property="og:image" content="https://anthonycosgrave.github.io/fasthtml-web-a11y/social/18-descriptive-link-text.png">
+		
+			<meta property="article:published_time" content="Wed Dec 02 2026 00:00:00 GMT+0000 (Greenwich Mean Time)">
+		
+		<!-- Twitter -->
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="&#39;Read more...&#39; Read more of what?! Write descriptive link text!">
+		<meta name="twitter:description" content="Link text should be meaningful and unambiguous. Clear, descriptive link text improves both accessibility and usability for everyone.">
+		<meta name="twitter:image" content="https://anthonycosgrave.github.io/fasthtml-web-a11y/social/18-descriptive-link-text.png">
+		<meta name="twitter:site" content="@anthonycosgrave">
+		<meta name="twitter:creator" content="@anthonycosgrave">
+		<meta name="twitter:image:alt" content="&#39;Read more...&#39; Read more of what?! Write descriptive link text!">
+
+		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Web Dev and Web a11y">
+		
+		
+		
+		<style>/* This is an arbitrary CSS string added to the bundle */
+/* Defaults */
+:root {
+	--font-family: -apple-system, system-ui, sans-serif;
+	--font-family-monospace: Consolas, Menlo, Monaco, Andale Mono WT, Andale Mono, Lucida Console, Lucida Sans Typewriter, DejaVu Sans Mono, Bitstream Vera Sans Mono, Liberation Mono, Nimbus Mono L, Courier New, Courier, monospace;
+}
+
+/* Theme colors */
+:root {
+	--color-gray-20: #e0e0e0;
+	--color-gray-50: #C0C0C0;
+	--color-gray-90: #333;
+
+	--background-color: #fff;
+
+	--text-color: var(--color-gray-90);
+	--text-color-link: #0c5a9a;
+	--text-color-link-active: #545484;
+	--text-color-link-visited: #17050F;
+
+	--syntax-tab-size: 2;
+
+	scrollbar-color: #003888 #d3d1d1;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-gray-20: #e0e0e0;
+		--color-gray-50: #C0C0C0;
+		--color-gray-90: #dad8d8;
+
+		--text-color: #EFEDED;
+		--text-color-link: #1493fb;
+		--text-color-link-active: #a1a1ff;
+		--text-color-link-visited: #a6a6f8;
+
+		--background-color: #15202b;
+		scrollbar-color: #003888 white;
+	}
+}
+
+/* Global stylesheet */
+* {
+	box-sizing: border-box;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+html,
+body {
+	padding: 0;
+	margin: 0 auto;
+	font-family: var(--font-family);
+	color: var(--text-color);
+	background-color: var(--background-color);
+}
+
+html {
+	overflow-y: scroll;
+}
+
+body {
+	/* max-width: 40em; */
+	max-width: 60em;
+}
+
+/* https://www.a11yproject.com/posts/how-to-hide-content/ */
+.visually-hidden {
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* Fluid images via https://www.zachleat.com/web/fluid-images/ */
+img {
+	max-width: 100%;
+}
+
+img[width][height] {
+	height: auto;
+}
+
+img[src$=".svg"] {
+	width: 100%;
+	height: auto;
+	max-width: none;
+}
+
+video,
+iframe {
+	width: 100%;
+	height: auto;
+}
+
+iframe {
+	aspect-ratio: 16/9;
+}
+
+p:last-child {
+	margin-bottom: 0;
+}
+
+p {
+	line-height: 1.5;
+}
+
+li {
+	line-height: 1.5;
+}
+
+a[href] {
+	color: var(--text-color-link);
+}
+
+a[href]:visited {
+	color: var(--text-color-link-visited);
+}
+
+a[href]:hover,
+a[href]:active {
+	color: var(--text-color-link-active);
+}
+
+main,
+footer {
+	padding: 1rem;
+}
+
+main :first-child {
+	margin-top: 0;
+}
+
+header {
+	border-bottom: 1px dashed var(--color-gray-20);
+}
+
+.links-nextprev {
+	display: flex;
+	justify-content: space-between;
+	gap: .5em 1em;
+	list-style: "";
+	border-top: 1px dashed var(--color-gray-20);
+	padding: 1em 0;
+}
+
+.links-nextprev>* {
+	flex-grow: 1;
+}
+
+.links-nextprev-next {
+	text-align: right;
+}
+
+table {
+	margin: 1em 0;
+}
+
+table td,
+table th {
+	padding-right: 1em;
+}
+
+pre,
+code {
+	font-family: var(--font-family-monospace);
+}
+
+pre:not([class*="language-"]) {
+	margin: .5em 0;
+	line-height: 1.375;
+	/* 22px /16 */
+	-moz-tab-size: var(--syntax-tab-size);
+	-o-tab-size: var(--syntax-tab-size);
+	tab-size: var(--syntax-tab-size);
+	-webkit-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+	direction: ltr;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	overflow-x: auto;
+}
+
+code {
+	word-break: break-all;
+}
+
+/* Header */
+header {
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1em;
+}
+
+.home-link {
+	flex-grow: 1;
+	font-size: 1em;
+	/* 16px /16 */
+	font-weight: 700;
+}
+
+.home-link:link:not(:hover) {
+	text-decoration: none;
+}
+
+/* Nav */
+.nav {
+	display: flex;
+	gap: .5em 1em;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.nav-item {
+	display: inline-block;
+}
+
+.nav-item a[href]:not(:hover) {
+	text-decoration: none;
+}
+
+.nav a[href][aria-current="page"] {
+	text-decoration: underline;
+}
+
+/* Posts list */
+.postlist {
+	counter-reset: start-from var(--postlist-index);
+	list-style: none;
+	padding: 0;
+	padding-left: 1.5rem;
+}
+
+.postlist-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	counter-increment: start-from -1;
+	margin-bottom: 1em;
+}
+
+.postlist-item:before {
+	display: inline-block;
+	pointer-events: none;
+	content: "" counter(start-from, decimal-leading-zero) ". ";
+	line-height: 100%;
+	text-align: right;
+	margin-left: -1.5rem;
+}
+
+.postlist-date,
+.postlist-item:before {
+	font-size: 0.8125em;
+	/* 13px /16 */
+	color: var(--color-gray-90);
+}
+
+.postlist-date {
+	word-spacing: -0.5px;
+}
+
+.postlist-link {
+	font-size: 1.1875em;
+	/* 19px /16 */
+	font-weight: 700;
+	flex-basis: calc(100% - 1.5rem);
+	padding-left: .25em;
+	padding-right: .5em;
+	text-underline-position: from-font;
+	text-underline-offset: 0;
+	text-decoration-thickness: 1px;
+}
+
+.postlist-item-active .postlist-link {
+	font-weight: bold;
+}
+
+/* Tags */
+.post-tag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-transform: capitalize;
+	font-style: italic;
+}
+
+.postlist-item>.post-tag {
+	align-self: center;
+}
+
+/* Tags list */
+.post-metadata {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.post-metadata time {
+	margin-right: 1em;
+}
+
+*:focus {
+	outline: 3px solid #facc15;
+	outline-offset: 3px;
+}
+
+/* my stuff */
+*:focus-visible {
+	outline: 3px solid white;
+	box-shadow: 0 0 0 6px black;
+	/* position: relative; */
+	/* z-index: 1; */
+}
+
+/* 11ty skip link wasn't working */
+a[href="#main-content"].visually-hidden:focus-visible {
+	clip: auto;
+	clip-path: none;
+	height: auto;
+	width: auto;
+	overflow: visible;
+	position: static;
+	white-space: normal;
+
+	padding: 0.5rem 1rem;
+	background: #000;
+	color: #fff;
+	z-index: 1000;
+}
+
+kbd {
+	display: inline-block;
+	padding: 4px 8px;
+	margin: 0 2px;
+	font-size: 1em;
+	font-family: system-ui, sans-serif;
+	font-weight: bold;
+	color: #24292f;
+	background-color: #f6f8fa;
+	/* Light gray background */
+	border: 1px solid #d1d5da;
+	/* Subtle border */
+	border-radius: 6px;
+	box-shadow: inset 0 -1px 0 #d1d5da;
+	vertical-align: middle;
+}
+
+/* code examples */
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	/* provided color from prismjs is too low in contrast (3.95:1) */
+	color: #ff4689 !important;
+}
+
+html,
+body {
+	font-size: 100%; /* 16px */
+	line-height: 1.6;
+}
+
+/* Headings */
+h1 {
+	font-size: 2.2rem;
+	line-height: 1.2;
+}
+
+h2 {
+	font-size: 1.8rem;
+	line-height: 1.25;
+}
+
+h3 {
+	font-size: 1.5rem;
+	line-height: 1.3;
+}
+
+h4 {
+	font-size: 1.25rem;
+	line-height: 1.35;
+}
+
+h5 {
+	font-size: 1.1rem;
+	line-height: 1.4;
+}
+
+h6 {
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+/* Desktop and larger screens */
+@media (min-width: 64rem) {
+
+	html,
+	body {
+		font-size: 112.5%; /* 18px */
+	}
+
+	h1 {
+		font-size: 2.5rem;
+	}
+
+	h2 {
+		font-size: 2rem;
+	}
+
+	h3 {
+		font-size: 1.7rem;
+	}
+
+	h4 {
+		font-size: 1.4rem;
+	}
+
+	h5 {
+		font-size: 1.15rem;
+	}
+
+	h6 {
+		font-size: 1rem;
+	}
+}
+
+/* Footer/meta text */
+.license-footer,
+.eleventy-footer {
+	font-size: 0.9rem;
+}
+
+.license-footer {
+	text-align: center;
+}
+
+/* the visible '#' */
+@media (prefers-color-scheme: dark) {
+	.ha-placeholder {
+		opacity: 1.0 !important;
+		color: rgb(134, 134, 134);
+	}
+}
+
+@media (prefers-color-scheme: light) {
+	.ha-placeholder {
+		opacity: 1.0 !important;
+		color: rgb(89, 89, 89);
+	}
+
+	/* the 'hover' on '#' */
+	:is(h2, h3, h4, h5, h6)+.ha span {
+		color: rgb(65, 65, 217);
+	}
+}
+
+.license-footer,
+.eleventy-footer {
+	font-size: 0.9rem;
+}
+
+.license-footer {
+	text-align: center;
+}
+/**
+ * okaidia theme for JavaScript, CSS and HTML
+ * Loosely based on Monokai textmate theme by http://www.monokai.nl/
+ * @author ocodia
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: #f8f8f2;
+	background: none;
+	text-shadow: 0 1px rgba(0, 0, 0, 0.3);
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+	border-radius: 0.3em;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #272822;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #8292a2;
+}
+
+.token.punctuation {
+	color: #f8f8f2;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #f92672;
+}
+
+.token.boolean,
+.token.number {
+	color: #ae81ff;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #a6e22e;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+	color: #f8f8f2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+	color: #e6db74;
+}
+
+.token.keyword {
+	color: #66d9ef;
+}
+
+.token.regex,
+.token.important {
+	color: #fd971f;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+/*
+ * New diff- syntax
+ */
+
+pre[class*="language-diff-"] {
+	--eleventy-code-padding: 1.25em;
+	padding-left: var(--eleventy-code-padding);
+	padding-right: var(--eleventy-code-padding);
+}
+.token.deleted {
+	background-color: hsl(0, 51%, 37%);
+	color: inherit;
+}
+.token.inserted {
+	background-color: hsl(126, 31%, 39%);
+	color: inherit;
+}
+
+/* Make the + and - characters unselectable for copy/paste */
+.token.prefix.unchanged,
+.token.prefix.inserted,
+.token.prefix.deleted {
+	-webkit-user-select: none;
+	user-select: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+.token.prefix.inserted,
+.token.prefix.deleted {
+	width: var(--eleventy-code-padding);
+	background-color: rgba(0,0,0,.2);
+}
+
+/* Optional: full-width background color */
+.token.inserted:not(.prefix),
+.token.deleted:not(.prefix) {
+	display: block;
+	margin-left: calc(-1 * var(--eleventy-code-padding));
+	margin-right: calc(-1 * var(--eleventy-code-padding));
+	text-decoration: none; /* override del, ins, mark defaults */
+	color: inherit; /* override del, ins, mark defaults */
+}</style>
+
+		<link rel="stylesheet" href="https://unpkg.com/lite-youtube-embed/src/lite-yt-embed.css">
+
+		<script defer="" src="https://cloud.umami.is/script.js" data-website-id="e2d1938f-bff7-4f2a-816f-4d24ce0f652d"></script>
+		
+	</head>
+	<body>
+		<a href="#main-content" class="visually-hidden">Skip to main content</a>
+
+		<header>
+			<a href="/" class="home-link">Web Dev and Web a11y</a>
+			<nav>
+				<h2 class="visually-hidden" id="top-level-navigation-menu">Top level navigation menu</h2>
+				<ul class="nav">
+					<li class="nav-item"><a href="/">Home</a></li>
+					<li class="nav-item"><a href="/blog/">Archive</a></li>
+					<li class="nav-item"><a href="/about/">About</a></li>
+					<li class="nav-item"><a href="/feed/feed.xml">Feed</a></li>
+				</ul>
+			</nav>
+		</header>
+		<main id="main-content">
+			<heading-anchors>
+				
+
+
+<h1 id="read-more-read-more-of-what-write-descriptive-link-text">&#39;Read more...&#39; Read more of what?! Write descriptive link text!</h1>
+
+<ul class="post-metadata">
+	<li><time datetime="2026-12-02">02 December 2026</time></li>
+
+  
+  
+
+  <li>
+    <a href="/tags/fasthtml/" class="post-tag">
+      FastHtml
+    </a>, 
+  </li>
+
+  
+  
+
+  <li>
+    <a href="/tags/links/" class="post-tag">
+      links
+    </a>, 
+  </li>
+
+  
+  
+
+  <li>
+    <a href="/tags/descriptive-text/" class="post-tag">
+      descriptive text
+    </a>, 
+  </li>
+
+  
+  
+
+  <li>
+    <a href="/tags/accessible-names/" class="post-tag">
+      accessible names
+    </a>, 
+  </li>
+
+  
+  
+
+  <li>
+    <a href="/tags/screen-readers/" class="post-tag">
+      screen readers
+    </a>
+  </li>
+
+</ul>
+
+<p><strong>The code to accompany this post is &quot;<a href="https://github.com/anthonycosgrave/fasthtml-web-a11y/tree/main/descriptive-link-text">Descriptive Link Text</a>&quot;. Screen reader required!</strong></p>
+<p>The <a href="https://webaim.org/projects/million/#links">2026 WebAIM Million report</a> found that just over <strong>15%</strong> of the top one million home pages contained ambiguous link text like &quot;click here&quot;, &quot;more&quot; or &quot;continue&quot;. These pages had an average of <strong>5.3</strong> instances of non-descriptive link text.</p>
+<p>Sighted people may be able to scan the page and use the visual hierarchy of the layout and positioning of other elements - known as <a href="https://lawsofux.com/law-of-proximity/">&quot;the Law of Proximity&quot;</a> - to infer the purpose of those links. This is not an option for people who rely on assistive technologies (AT) due to vision impairment or blindness.</p>
+<p><table-of-contents selector="h2, h3, h4, h5" summary="Overview"></table-of-contents></p>
+<h2 id="how-text-links-are-exposed-to-assistive-technologies">How text links are exposed to assistive technologies</h2>
+<p>As covered at the start of the series - <a href="/fasthtml-web-a11y/intro-accessibility-tree/">&quot;A Brief Intro to the Accessibility Tree&quot;</a> - the accessibility tree is a specific representation of elements on a web page and is what AT like screen readers rely on to communicate the content of a web page.</p>
+<p>The text of a link (the HTML <code>&lt;a&gt;</code> element) normally provides its accessible name. In the DevTools screenshot below, the <em>left</em> side shows the DOM representation of the link and the <em>right</em> side is how the link's accessible name appears in the accessibility tree.</p>
+<p><picture><source type="image/avif" srcset="/fasthtml-web-a11y/write-descriptive-link-text/txnk76rXq_-1454.avif 1454w"><source type="image/webp" srcset="/fasthtml-web-a11y/write-descriptive-link-text/txnk76rXq_-1454.webp 1454w"><img loading="lazy" decoding="async" src="/fasthtml-web-a11y/write-descriptive-link-text/txnk76rXq_-1454.png" alt="Chrome DevTools showing a link with the text &quot;Read more...&quot; in the DOM and its accessible name in the accessibility tree." width="1454" height="224"></picture></p>
+<p><strong>Note: it is possible to provide and override a link's text-based accessible name as covered in <a href="/fasthtml-web-a11y/empty-links/">Don't create empty links</a> but the scope of this post is on text-based links.</strong></p>
+<h3 id="screen-reader-navigation-techniques">Screen reader navigation techniques</h3>
+<p>Screen readers provide several ways to navigate web pages. Examples have been covered in earlier posts <a href="/fasthtml-web-a11y/landmarks/">&quot;Landmarks Help Screen Reader Users Navigate&quot;</a> and <a href="/fasthtml-web-a11y/headings/">&quot;Use Proper Headings To Create Accessible Page Structures&quot;</a>. Most screen readers have keyboard shortcuts to navigate by element, e.g. <code>k</code> and <code>shift+k</code> to jump to the next and previous links on the page. A screen reader's &quot;Elements List&quot; is the current page's accessible content grouped by HTML element type, such as links, headings, buttons and form fields.</p>
+<p>For example, the NVDA screen reader provides an Elements List through the <code>Insert+F7</code> keyboard shortcut. It's then possible to display <em>all</em> the links on the current page, allowing someone to find and activate a particular link without navigating through all the surrounding content.</p>
+<p>Using the fictitous &quot;Dunning-Kruger Dispatch&quot; from all the code examples in this series, the following video demonstrates how generic and ambiguous links are presented to someone using a screen reader (NVDA).</p>
+<lite-youtube videoid="30RYEBIUNxU" title="Generic and ambiguous link text demo with NVDA" style="background-image: url('https://i.ytimg.com/vi/30RYEBIUNxU/hqdefault.jpg');">
+  <a href="https://youtu.be/30RYEBIUNxU" class="lyt-playbtn" title="Play Video">
+    <span class="lyt-visually-hidden">Generic and ambiguous link text demo with NVDA</span>
+  </a>
+</lite-youtube>
+<h2 id="using-the-surrounding-context-to-communicate-a-links-purpose">Using the surrounding context to communicate a link's purpose</h2>
+<p><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html">WCAG 2.4.4 Link Purpose (In Context) – Level A</a> allows the purpose of a link to be determined from either:</p>
+<ul>
+<li>The link text itself.</li>
+<li>The link text together with its programmatically determined context.</li>
+</ul>
+<p>&quot;Read more&quot;, &quot;Continue&quot; and &quot;Learn more&quot; provide little information when encountered on their own. The purpose may become clear from the surrounding content, such as the sentence or paragraph containing the link.</p>
+<p><em>However, this does not necessarily make them easier to use.</em></p>
+<p>As demonstrated in the earlier video, there can be a lot of links with the same text. For someone to identify the one they want to follow, they may need to:</p>
+<ol>
+<li>Return to the page content.</li>
+<li>Navigate by headings to find the relevant section.</li>
+<li>Have AT announce the surrounding content to establish which link they need.</li>
+<li>Locate and activate the link.</li>
+</ol>
+<p>This additional navigation and reliance on memory are repeated for every ambiguous link. As the number of links and amount of surrounding content increase, so does the effort required to identify them.</p>
+<p>Context can help establish a link's purpose, but <em>descriptive link text removes the need to rely on that context</em>.</p>
+<h2 id="using-link-text-alone-to-communicate-its-purpose">Using link text alone to communicate its purpose</h2>
+<p><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html">WCAG 2.4.9 Link Purpose (Link Only) – Level AAA</a> requires identifying the purpose of each link from its text alone, i.e. the link should make sense when encountered on its own, without relying on surrounding content.</p>
+<p>For example, in the earlier Dunning-Kruger example, instead of using &quot;Read more&quot; as the link for an article, use the <em>article heading text itself</em>.</p>
+<p>It also means the same text appears in both the Headings section and Links section of the Elements List. Whichever navigation method someone uses, they can identify the same destination. This is a very easy way to achieve a AAA level of conformance for not a lot of effort.</p>
+<lite-youtube videoid="Fb5TrByO1jI" title="Descriptive link text demo with NVDA" style="background-image: url('https://i.ytimg.com/vi/Fb5TrByO1jI/hqdefault.jpg');">
+  <a href="https://youtu.be/Fb5TrByO1jI" class="lyt-playbtn" title="Play Video">
+    <span class="lyt-visually-hidden">Descriptive link text demo with NVDA</span>
+  </a>
+</lite-youtube>
+<h2 id="writing-descriptive-link-text">Writing descriptive link text</h2>
+<p>Link text should tell people what they can expect to find if they follow the link. Ideally, the text should make sense when encountered on its own.</p>
+<p>Here are some recommendations for writing descriptive link text:</p>
+<ul>
+<li><strong>Avoid ambiguous phrases.</strong> Avoid relying on phrases like &quot;Click here&quot;, &quot;Learn more&quot;, &quot;Read more&quot; or &quot;Continue&quot; to communicate a link's purpose.</li>
+<li><strong>Put unique distinguishing information first.</strong> &quot;XYZ: An introduction&quot; is easier to distinguish than &quot;Read more about XYZ&quot;.</li>
+<li><strong>Keep it simple.</strong> Avoid unnecessary jargon and complicated wording.</li>
+<li><strong>Keep it concise.</strong> Link text should provide enough information to identify its purpose without becoming unnecessarily long.</li>
+<li><strong>Avoid redundant wording.</strong> Phrases such as &quot;link to&quot; are unnecessary because screen readers announce the element's role as a link.</li>
+<li><strong>Avoid using URLs as link text.</strong> URLs are not always human-readable to begin with, and some screen readers may announce them <em>character by character</em>, which can be a far from ideal user experience.</li>
+</ul>
+<h3 id="links-to-files-and-other-resources">Links to files and other resources</h3>
+<p>When linking to downloadable files or non-HTML resources, include enough information to identify the resource and its format.</p>
+<p>For example:</p>
+<ul>
+<li>Instead of &quot;Click here to download&quot;, use &quot;Download our get rich-quick scheme 2027 (PDF)&quot;.</li>
+<li>Instead of &quot;View presentation&quot;, use &quot;Paying your taxes (PowerPoint)&quot;.</li>
+</ul>
+<p>This lets someone identify both the resource and its format <em>before</em> following the link.</p>
+<p>If you are using images as links, see the earlier post <a href="/fasthtml-web-a11y/empty-links/">&quot;Don't create empty links&quot;</a> for explanations and techniques to ensure that the link has an accessible name.</p>
+<h2 id="avoid-creating-separate-visual-and-accessible-versions-of-the-same-link">Avoid creating separate visual and accessible versions of the same link</h2>
+<p>It may be tempting, due to design preferences or even space limitations, to use short link text like &quot;Read more&quot; and then provide a more descriptive but <em>actually different</em> accessible name via a technique like <code>aria-label</code> or <code>&quot;visually hidden&quot;</code> for people using AT. See the earlier posts <a href="/fasthtml-web-a11y/empty-links/">&quot;Don't create empty links&quot;</a> and <a href="/fasthtml-web-a11y/empty-buttons/">&quot;Don't create empty buttons&quot;</a> for more on both techniques.</p>
+<p><strong><code>visually hidden</code></strong> is also known as <code>sr-only</code> in some CSS frameworks where <code>sr</code> stands for <strong>S</strong>creen <strong>R</strong>eader.</p>
+<p>This is how the link text would appear to a sighted person:
+<picture><source type="image/avif" srcset="/fasthtml-web-a11y/write-descriptive-link-text/ZVABwKF137-723.avif 723w"><source type="image/webp" srcset="/fasthtml-web-a11y/write-descriptive-link-text/ZVABwKF137-723.webp 723w"><img loading="lazy" decoding="async" src="/fasthtml-web-a11y/write-descriptive-link-text/ZVABwKF137-723.png" alt="A screenshot of the rendered HTML that shows a link with text Read more. It demonstrates that the visually hidden text is not visible to a sighted person." width="723" height="177"></picture></p>
+<p>The <code>&quot;visually hidden&quot;</code> CSS technique keeps the text in the DOM and exposed to the accessibility tree:<br>
+<picture><source type="image/avif" srcset="/fasthtml-web-a11y/write-descriptive-link-text/iwMdPLUYOX-613.avif 613w"><source type="image/webp" srcset="/fasthtml-web-a11y/write-descriptive-link-text/iwMdPLUYOX-613.webp 613w"><img loading="lazy" decoding="async" src="/fasthtml-web-a11y/write-descriptive-link-text/iwMdPLUYOX-613.png" alt="A screenshot of the DOM showing a link with the text Read more and the span of visually hidden text about should you accept a LinkedIn invite from your robovacuum?" width="613" height="264"></picture></p>
+<p>The alternative option <code>aria-label</code> <strong>overrides</strong> the link text and replaces it in the accessibility tree:<br>
+<picture><source type="image/avif" srcset="/fasthtml-web-a11y/write-descriptive-link-text/0-7XUs4nSM-685.avif 685w"><source type="image/webp" srcset="/fasthtml-web-a11y/write-descriptive-link-text/0-7XUs4nSM-685.webp 685w"><img loading="lazy" decoding="async" src="/fasthtml-web-a11y/write-descriptive-link-text/0-7XUs4nSM-685.png" alt="A screenshot of the DOM showing a link with the text Read more and the aria-label text about should you accept a LinkedIn invite from your robovacuum?" width="685" height="220"></picture></p>
+<p>Here is how the link appears in both instances in the Elements List:<br>
+<picture><source type="image/avif" srcset="/fasthtml-web-a11y/write-descriptive-link-text/1TQ0vAA5SU-522.avif 522w"><source type="image/webp" srcset="/fasthtml-web-a11y/write-descriptive-link-text/1TQ0vAA5SU-522.webp 522w"><img loading="lazy" decoding="async" src="/fasthtml-web-a11y/write-descriptive-link-text/1TQ0vAA5SU-522.png" alt="A screenshot that shows the NVDA Elements List showing how the full text is Read more about should you accept a LinkedIn invite from your robovacuum. There are several other links that also start with Read more in the Links list." width="522" height="478"></picture></p>
+<p>The issues to be aware of with this approach:</p>
+<ol>
+<li>Not everyone who uses a screen reader has low vision or is blind; people with conditions like dyslexia may also use one. The two versions can create a confusing disconnect between the shortened on-screen text and what the screen reader reports as the link.</li>
+<li>It may cause issues for some speech recognition/voice control software if the visual link text a person sees does not match the accessibility tree name the software is using.</li>
+<li>People who rely on <a href="https://www.youtube.com/watch?v=5dqHy0qQ8JM">screen magnification software</a> may lose the context of the surrounding content.</li>
+<li><code>aria-label</code> has known translation issues. See Adrian Roselli's <a href="https://adrianroselli.com/2019/11/aria-label-does-not-translate.html#Update07">&quot;aria-label Does Not Translate&quot;</a>.</li>
+<li>Possibly in violation of <a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html">2.5.3 Label in Name – Level A</a> by having a mismatch between the visual and &quot;hidden&quot; parts of the link text.</li>
+<li>From a development perspective, it means there are two versions to maintain.</li>
+</ol>
+<h3 id="a-note-on-underlining-links">A note on underlining links</h3>
+<p>A source of contention between visual aesthetics and accessibility are designs that remove the underlines. It has been covered in a subsection of the earlier post <a href="/fasthtml-web-a11y/do-not-rely-on-colour-alone/#links-without-underlines">&quot;Do not rely on colour alone&quot;</a>. To recap:</p>
+<ol>
+<li>Underlining on links is a long-standing web convention. Their removal can cause confusion for some people.</li>
+<li>Revealing the underline, i.e. communicating that it is a link, on mouse hover hides that information from people who cannot use a mouse.</li>
+<li>People using voice control/speech recognition software use the visible text of a link as part of the voice command to activate it. Removing the obvious visual indicator of links makes this much harder for them to do.</li>
+</ol>
+<h2 id="wcag-success-criteria">WCAG Success Criteria</h2>
+<p>The following WCAG success criteria relate to the topics covered in this article.</p>
+<p><strong><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html">2.4.4 Link Purpose (In Context) – Level A</a></strong> – The purpose of each link can be determined from its text alone or together with its programmatically determined context.</p>
+<p><strong><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html">2.4.9 Link Purpose (Link Only) – Level AAA</a></strong> – Provides a mechanism for identifying the purpose of each link from its text alone.</p>
+<p><strong><a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html">2.5.3 Label in Name – Level A</a></strong> – The accessible name of a component must contain the text presented visually.</p>
+<p><strong><a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html">4.1.2 Name, Role, Value – Level A</a></strong> – User interface components must expose their name, role and state or value programmatically.</p>
+
+
+<!--
+<ul class="links-nextprev"><li class="links-nextprev-prev">← Previous<br> <a href="/fasthtml-web-a11y/accessible-text-descriptions-for-images/">Provide Accessible Text Descriptions For Your Images</a></li>
+</ul>-->
+
+
+  
+  <nav class="series-nav" aria-label="Previous and Next In Series Navigation">
+  <ul class="links-nextprev">
+    
+      <li class="links-nextprev-prev">← Previous <br><a href="/fasthtml-web-a11y/accessible-text-descriptions-for-images/">Provide Accessible Text Descriptions For Your Images</a></li>
+    
+    
+  </ul>
+  </nav>
+
+			</heading-anchors>
+		</main>
+
+		<footer>
+			<p class="license-footer">
+© 2025 to present Anthony Cosgrave — This work is licensed under a
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">
+    Creative Commons Attribution 4.0 International Licence (CC BY 4.0)
+</a>.
+</p>
+			<p class="eleventy-footer">Built with <a href="https://www.11ty.dev/">Eleventy</a>.</p>
+		</footer>
+
+		<!-- This page `/fasthtml-web-a11y/write-descriptive-link-text/` was built on 2026-12-02T13:30:49.885Z -->
+		<script type="module" src="/dist/hvgLPmUcTG.js"></script>
+		<script src="https://unpkg.com/lite-youtube-embed/src/lite-yt-embed.js"></script>
+		<script src="/js/table-of-contents.js"></script>
+		<script src="/js/reading-time.js"></script>
+	</body>
+</html>

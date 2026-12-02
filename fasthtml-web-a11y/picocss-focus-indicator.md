@@ -6,9 +6,14 @@ series: "fasthtml-web-a11y"
 order: 16
 permalink: "/fasthtml-web-a11y/picocss-focus-indicator/"
 date: 2025-11-15
-description: "Improving default PicoCSS focus indicators for better accessibility and keyboard navigation."
+description: "Improving default Pico CSS focus indicators for better accessibility and keyboard navigation."
 ogImage: /fasthtml-web-a11y/social/16-pico-focus-indicator.png
 ---
+
+**November 2026 Update** 
+* [FastHTML v.0.14.1](https://github.com/AnswerDotAI/fasthtml/releases/tag/0.14.1) removed Pico CSS from `fasthtml.common`. I have updated all the FastHTML web a11y code examples accordingly. When I first wrote this post most official FastHTML examples used Pico CSS and I wanted to demonstrate to anyone using it how to improve the accessible experience for people who rely on keyboard navigation.  
+* Pico CSS is unfortunately no longer being maintained. On Oct 4 2026 [the repo was read only](https://github.com/picocss/pico).  
+* The practical topics in this post are still relevant and similar steps could be used with another CSS framework.  
 
 **The code to accompany this post is "[Pico CSS Focus Indicator"](https://github.com/anthonycosgrave/fasthtml-web-a11y/tree/main/pico_css_focus_indicator)"**
 

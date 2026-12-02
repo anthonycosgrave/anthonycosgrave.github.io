@@ -32,6 +32,8 @@ Some people rely entirely on keyboards. They should be able to use your site [wi
 
 Images, charts and diagrams often communicate information visually. Provide [accessible text descriptions for images](accessible-text-descriptions-for-images) so that information is also available to people using AT.
 
+Links help people find their way to other content. Someone using a screen reader can browse a page's links **separately** from the surrounding content. If every link is a "Read more", they all tell them nothing about where they lead and they may never read your carefully researched blog post. It's important to [write descriptive link text](write-descriptive-link-text).
+
 ## Accompanying code examples
 
 To accompany the posts, where relevant, I've created code examples using [FastHTML](https://fastht.ml/). They're based on a fictional site called "The Dunning-Kruger Dispatch", with some intentionally poor or contrived code to illustrate specific web accessibility problems (Some might say the attempts are humour are also "poor or contrived"), that readers can attempt to resolve.
@@ -58,12 +60,13 @@ Here are the individual posts in the series. It is recommended to read them in o
 6. [Don't prevent users from zooming](do-not-disable-zoom)
 7. [Headings create accessible page structures](headings)
 8. [Landmarks help screen reader users navigate](landmarks)
-9. [Skip Links: Shortcuts for Keyboard Users](skip-links)
+9. [Skip Links: shortcuts for keyboard users](skip-links)
 10. [Don't use low contrast text](low-contrast-text)
 11. [Don't rely on colour alone](do-not-rely-on-colour-alone)
 12. [Don't create empty links](empty-links)
 13. [Don't create empty buttons](empty-buttons)
-14. [Keyboard Accessibility Basics](keyboard-navigation)
-15. [Focus Indicators Are the Keyboard User's Cursor](focus-indicators)  
-16. [Creating a more accessible Pico CSS Focus Indicator](picocss-focus-indicator)   
-17. [Provide Accessible Text Descriptions for Your Images](accessible-text-descriptions-for-images)
+14. [Keyboard accessibility basics](keyboard-navigation)
+15. [Focus indicators are the keyboard user's cursor](focus-indicators)  
+16. [Creating a more accessible Pico CSS focus indicator](picocss-focus-indicator)   
+17. [Provide accessible text descriptions for your images](accessible-text-descriptions-for-images)
+18. ['Read more...' Read more of what?! Write descriptive link text!](write-descriptive-link-text)
